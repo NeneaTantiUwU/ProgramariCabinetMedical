@@ -25,10 +25,6 @@ public class Specialization {
         return id;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
     public String getSpecializationName() {
         return specializationName;
     }
