@@ -14,13 +14,14 @@ package entities;
         @JoinColumn(name = "user_id", nullable = false, unique = true)
         private User user;
 
-        @Column(nullable = false)
-        private String specialization;
+        @ManyToOne(optional = false)
+        @JoinColumn(name = "specialization_id", nullable = false)
+        private Specialization specialization;
 
         public Doctor() {
         }
 
-        public Doctor(User user, String specialization) {
+        public Doctor(User user, Specialization specialization) {
             this.user = user;
             this.specialization = specialization;
         }
@@ -37,11 +38,11 @@ package entities;
             this.user = user;
         }
 
-        public String getSpecialization() {
+        public Specialization getSpecialization() {
             return specialization;
         }
 
-        public void setSpecialization(String specialization) {
+        public void setSpecialization(Specialization specialization) {
             this.specialization = specialization;
         }
     }
