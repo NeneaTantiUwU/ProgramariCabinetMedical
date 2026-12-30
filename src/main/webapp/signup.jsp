@@ -47,7 +47,7 @@
         <div class="camp doar-medic">
             <label for="specializationId">Specializare</label>
             <select id="specializationId" name="specializationId">
-                <option value="">Alege o specializare</option>
+                <option value="" disabled selected hidden>Alege o specializare</option>
                 <c:forEach var="specialization" items="${specializations}">
                     <option value="${specialization.id}" ${param.specializationId eq specialization.id.toString() ? 'selected' : ''}><c:out value="${specialization.name}"/></option>
                 </c:forEach>

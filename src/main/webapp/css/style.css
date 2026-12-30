@@ -136,6 +136,14 @@ h2 {
     border-radius: 6px;
 }
 
+.camp select:has(option[value=""]:checked) {
+    color: var(--text-secundar);
+}
+
+.camp select option {
+    color: var(--text);
+}
+
 .camp small {
     color: var(--text-secundar);
 }
