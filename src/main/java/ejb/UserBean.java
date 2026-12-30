@@ -47,6 +47,7 @@ public class UserBean {
         }
         String hash = passwordHash.generate(password.toCharArray());
         User user = new User(firstName, lastName, email, hash);
+        entityManager.persist(user);
         entityManager.persist(new Doctor(user, specialization));
     }
 
