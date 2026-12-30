@@ -1,20 +1,14 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Despre - Programări Cabinet Medical</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<header class="header">
-    <a class="logo" href="./">Programări Cabinet Medical</a>
-    <nav>
-        <a href="despre.html" aria-current="page">Despre</a>
-        <a href="login">Autentificare</a>
-        <a href="signup">Cont nou</a>
-    </nav>
-</header>
+<%@ include file="/WEB-INF/jspf/header.jspf" %>
 <main class="continut">
     <h1>Despre aplicație</h1>
     <p>O aplicație de programări la un cabinet medical, pentru pacienți și medici.</p>
