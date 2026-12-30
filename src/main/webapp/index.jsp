@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -12,10 +13,12 @@
 <main class="continut">
     <h1>Programează-te online la medic</h1>
     <p>Pacienții își rezervă online o consultație, iar medicii își gestionează programul.</p>
-    <div class="actiuni">
-        <a class="buton" href="${pageContext.request.contextPath}/signup">Creează cont</a>
-        <a class="buton buton-secundar" href="${pageContext.request.contextPath}/login">Autentifică-te</a>
-    </div>
+    <c:if test="${empty sessionScope.user}">
+        <div class="actiuni">
+            <a class="buton" href="${pageContext.request.contextPath}/signup">Creează cont</a>
+            <a class="buton buton-secundar" href="${pageContext.request.contextPath}/login">Autentifică-te</a>
+        </div>
+    </c:if>
 </main>
 </body>
 </html>
