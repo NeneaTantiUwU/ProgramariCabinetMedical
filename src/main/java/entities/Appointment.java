@@ -14,11 +14,11 @@ public class Appointment {
         private Integer id;
 
         @ManyToOne(optional = false)
-        @JoinColumn(name = "user_id", nullable = false, unique = true)
+        @JoinColumn(name = "user_id", nullable = false)
         private User patient;
 
         @ManyToOne(optional = false)
-        @JoinColumn(name = "doctor_id", nullable = false, unique = true)
+        @JoinColumn(name = "doctor_id", nullable = false)
         private Doctor doctor;
 
         @Column(name = "date_time", nullable = false)
