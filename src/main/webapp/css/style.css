@@ -1,0 +1,160 @@
+:root {
+    --text: #1d2b33;
+    --text-secundar: #55656e;
+    --fundal: #f3f6f7;
+    --suprafata: #ffffff;
+    --contur: #c9d3d8;
+    --accent: #12607a;
+    --accent-inchis: #0c4759;
+    --eroare: #a3261d;
+    --eroare-fundal: #fdeeec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--fundal);
+}
+
+a {
+    color: var(--accent);
+}
+
+h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+h2 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--suprafata);
+    border-bottom: 1px solid var(--contur);
+}
+
+.header .logo {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+/* Continut */
+.continut {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.continut-ingust {
+    max-width: 28rem;
+}
+
+.actiuni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.buton {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.buton:hover {
+    background: var(--accent-inchis);
+}
+
+.buton-secundar {
+    color: var(--accent);
+    background: var(--suprafata);
+}
+
+.buton-secundar:hover {
+    color: #ffffff;
+}
+
+.formular {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.camp {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.camp label {
+    font-weight: 600;
+}
+
+.camp input,
+.camp select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    background: var(--suprafata);
+    border: 1px solid var(--contur);
+    border-radius: 6px;
+}
+
+.camp small {
+    color: var(--text-secundar);
+}
+
+.bifa {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.formular:not(:has(#isDoctor:checked)) .doar-medic {
+    display: none;
+}
+
+.eroare {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    color: var(--eroare);
+    background: var(--eroare-fundal);
+    border: 1px solid var(--eroare);
+    border-radius: 6px;
+}
