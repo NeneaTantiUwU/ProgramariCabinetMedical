@@ -1,5 +1,8 @@
 package ejb;
 
+import entities.Appointment;
+import entities.Doctor;
+import entities.User;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -47,5 +50,24 @@ public class AppointmentBean {
             }
         }
         return freeSlots;
+    }
+
+    public boolean bookHour(Integer doctorId, Integer patientId, LocalDateTime dateTime){
+
+        List<LocalTime> freeHours = findFreeSlots(doctorId, dateTime.toLocalDate());
+
+        if (!freeHours.contains(dateTime.toLocalTime())) {
+            return false;
+        }
+
+        User patient = entityManager.find(User.class, patientId);
+        Doctor doctor = entityManager.find(Doctor.class, doctorId);
+
+        if (patient == null || doctor == null) {
+            return false;
+        }
+
+        entityManager.persist(new Appointment(patient, doctor, dateTime));
+        return true;
     }
 }
