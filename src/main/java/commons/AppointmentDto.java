@@ -21,16 +21,20 @@ public class AppointmentDto {
     public Integer getId() {
         return id;
     }
+
     public String getPatientName() {
         return patientName;
     }
     public String getDoctorName() {
         return doctorName;
     }
+
     public LocalDateTime getDateTime() {
         return dateTime;
     }
-    public boolean isCompleted() {
+
+    public boolean isCompleted()
+    {
         return completed;
     }
 }
