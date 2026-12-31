@@ -33,14 +33,28 @@ public class DoctorBean {
         return toDto(doctors);
     }
 
+    public DoctorDto findById(Integer doctorId) {
+        Doctor doctor = entityManager.find(Doctor.class, doctorId);
+
+        if (doctor == null) {
+            return null;
+        }
+
+        return toDto(doctor);
+    }
+
+    private DoctorDto toDto(Doctor d) {
+        return new DoctorDto(
+                d.getId(),
+                d.getUser().getFirstName(),
+                d.getUser().getLastName(),
+                d.getSpecialization().getSpecializationName());
+    }
+
     private List<DoctorDto> toDto(List<Doctor> doctors) {
         List<DoctorDto> result = new ArrayList<>();
         for (Doctor d : doctors) {
-            result.add(new DoctorDto(
-                    d.getId(),
-                    d.getUser().getFirstName(),
-                    d.getUser().getLastName(),
-                    d.getSpecialization().getSpecializationName()));
+            result.add(toDto(d));
         }
         return result;
     }
